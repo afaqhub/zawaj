@@ -664,7 +664,7 @@ const tops=items.filter(x=>x.status==='top');
 const mapUrl=h=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.map);
 const qTheme=new URLSearchParams(location.search).get('theme');
 if(new URLSearchParams(location.search).has('noanim')){const s=document.createElement('style');s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important}';document.head.appendChild(s)}
-let theme=qTheme||localStorage.getItem('halls-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+let theme=qTheme||localStorage.getItem('halls-theme')||'light';
 function applyTheme(){document.documentElement.dataset.theme=theme;localStorage.setItem('halls-theme',theme);
  $('#themebtn').innerHTML=(theme==='dark'?ic('sun',19)+' الوضع النهاري':ic('moon',19)+' الوضع الليلي');}
 $('#themebtn').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme()};
