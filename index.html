@@ -434,6 +434,29 @@ radial-gradient(circle 1.8px at 80% 80%,var(--gold) 98%,transparent)}
 }
 .note,.dsec p,.feat p{white-space:pre-line}
 .rowacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ract{display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:15px;text-decoration:none}
+
+.route-head{background:linear-gradient(135deg,var(--sea),#173f36);color:#fff;border-radius:26px;padding:24px 22px;margin:18px 0}
+.route-head h3{font-family:Alexandria;font-size:27px;margin:0 0 6px}
+.route-head p{margin:0;opacity:.88;font-size:16.5px;line-height:1.7}
+.planbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.planbar select,.planbar input{flex:1;min-width:150px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);position:relative}
+.stop .num{width:48px;height:48px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Alexandria;font-weight:800;font-size:21px}
+.stop h3{font-family:Alexandria;font-size:22px;margin:2px 0 4px}
+.stop .meta{color:var(--muted);font-size:16px}
+.stop .pr{font-weight:800;color:var(--sea);font-size:18px;display:block;margin:4px 0}
+.stop .note{font-size:16.5px;line-height:1.7}
+.stop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stop .mini{display:flex;gap:6px;margin-top:10px}
+.stop .mini button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:14px;font-family:inherit;cursor:pointer}
+
+.stop .basics{max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .35s;opacity:0}
+.stop.open .basics{max-height:520px;opacity:1}
+.stop .basics div{padding:9px 0;border-bottom:1px dashed var(--line);font-size:16.5px;line-height:1.7}
+.stop .basics b{color:var(--sea)}
+.stop.hl{background:var(--mist);border-radius:20px;padding-inline:12px;transition:background .4s}
+.route-prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.route-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sea));border-radius:99px;transition:width .5s ease}
 </style>
 </head>
 <body>
@@ -554,6 +577,24 @@ radial-gradient(circle 1.8px at 80% 80%,var(--gold) 98%,transparent)}
 </div>
 </section>
 
+
+<section class="view" id="view-route">
+<div class="phead"><h2>ترتيب الزيارات</h2>
+<p class="secnote">خطة جاهزة تمشي بها محطة محطة، وتستطيع تعديلها وحفظها باسم آخر.</p></div>
+<div class="route-head"><h3 id="plan-name">خط سير عصر الجمعة</h3>
+<p>من الظهران إلى العروبة أولًا، ثم الفرسان، ونختم بالخيارين المرشحين.</p></div>
+<div class="planbar">
+<select id="plan-select" aria-label="الخطط المحفوظة"></select>
+<button class="btn" id="plan-reset">إعادة الخطة الأساسية</button>
+</div>
+<div class="planbar"><a class="btn main grow" id="route-all" target="_blank" rel="noopener">🧭 افتح الطريق كاملًا في خرائط Google، كل المحطات معًا</a></div>
+<div class="route-prog"><i id="route-bar" style="width:20%"></i></div><p class="secnote" id="route-prog-note"></p><div id="route-list"></div><div class="planbar"><button class="btn main grow" id="route-next">المحطة التالية ←</button></div>
+<div class="planbar" style="margin-top:20px">
+<input id="plan-newname" placeholder="اسم الخطة الجديدة" aria-label="اسم الخطة الجديدة">
+<button class="btn main" id="plan-save">حفظ الخطة بهذا الاسم</button>
+</div>
+<p class="secnote">التحريك والحذف يغيران الخطة المعروضة، والحفظ يبقيها في هذا الجوال لتختارها لاحقًا.</p>
+</section>
 <section class="view" id="view-excluded">
 <div class="phead">
 <h2>قاعات استبعدناها</h2>
@@ -719,19 +760,84 @@ const EXPLORE=[
  ['shortlist','المرشحة','أبرز خيارين ومقارنتهما وجهًا لوجه','٠٢'],
  ['visited','قاعات زرناها','ما رأيناه بأنفسنا وانطباعنا عنه','٠٣'],
  ['excluded','قاعات استبعدناها','أرشيف هادئ، وسبب كل استبعاد','٠٤'],
- ['questions','قبل الاتصال بالقاعة','أسئلة التأكد قبل أي حجز','٠٥']];
+ ['route','ترتيب الزيارات','خط سير عصر الجمعة، محطة محطة','٠٥'],
+ ['questions','قبل الاتصال بالقاعة','أسئلة التأكد قبل أي حجز','٠٦']];
 $('#home-explore').innerHTML=EXPLORE.map(([v,t,d,n],i)=>
  `<button class="rv" style="--d:${i*60}ms" data-go="${v}"><span class="no">${n}</span><span><b>${t}</b><span>${d}</span></span><span class="arr">${ic('arr',19)}</span></button>`).join('');
 $('#more-list').innerHTML=[
  ['excluded','قاعات استبعدناها','أرشيف البحث، وسبب كل استبعاد','٠١'],
  ['questions','قبل الاتصال بالقاعة','أسئلة التأكد قبل الحجز، تعلّم أثناء المكالمة','٠٢'],
  ['log','سجل التحديثات','تطور البحث والقرارات بتاريخها','٠٣'],
- ['halls','الدليل الشامل','كل القاعات والفرز والبحث','٠٤']]
+ ['route','ترتيب الزيارات','خط سير عصر الجمعة وخطط محفوظة','٠٤'],
+ ['halls','الدليل الشامل','كل القاعات والفرز والبحث','٠٥']]
  .map(([v,t,d,n],i)=>`<button class="rv" style="--d:${i*60}ms" data-go="${v}"><span class="no">${n}</span><span><b>${t}</b><span>${d}</span></span><span class="arr">${ic('arr',19)}</span></button>`).join('');
 $('#more-stats').innerHTML=`
  <div><div class="n">${arNum(items.length)}</div><div class="t">قاعة ومكان في الدليل</div></div>
  <div><div class="n">${arNum(items.filter(x=>x.visited).length)}</div><div class="t">زرناها بأنفسنا</div></div>
  <div><div class="n">${arNum(items.filter(x=>x.status==='excluded').length)}</div><div class="t">استبعدناها لهذه المناسبة</div></div>`;
+
+const BASE_PLAN={name:'خط سير عصر الجمعة',stops:[
+ {name:'القاعة البيضاء',area:'العروبة، الدمام',phone:'0535828518',price:'٣٥٠٠ ريال، المكان فقط',note:'بلا خدمات ولا كوشة، وغرفة العروس مع حمام خاص، ومتوفرة في تاريخنا.'},
+ {name:'قاعة نوشين',area:'العروبة، الدمام',phone:'0568461666',price:'السعر غير معروف بعد',note:'أرسل واتساب وفي انتظار الرد، وسعة النساء تحتاج تأكيدًا.'},
+ {name:'سرايا الفرسان',area:'الفرسان، الدمام',phone:'0540078479',price:'٤٠٠٠ ريال في العيد',note:'القسمان بلا خدمات ولا كوشة، القاعة فقط.'},
+ {name:'قاعة الفخامة',area:'الفرسان، الدمام',phone:'0590094797',price:'٧٥٠٠ ريال شاملة الخدمات',note:'انطباعنا بعد الزيارة ٨ من ١٠، وغرفة العروس تحتاج ترتيب المرآة.'},
+ {name:'منتجع الخزامى',area:'الفرسان، الدمام',phone:'0559999067',price:'٤٠٠٠ ريال، المكان فقط',note:'مجلس الرجال يكفي نحو ٣٣ إلى ٣٦ والبقية في الجلسة الخارجية.',map:'https://maps.app.goo.gl/zKB4c3VG4K1WV5bw7'}]};
+let curPlan=JSON.parse(JSON.stringify(BASE_PLAN));
+function savedPlans(){try{return JSON.parse(localStorage.getItem('halls-plans')||'[]')}catch(e){return[]}}
+function renderPlan(){
+ $('#plan-name').textContent=curPlan.name;
+ const ra=$('#route-all'); if(ra&&curPlan.stops.length){const q=s=>encodeURIComponent(s.name+' '+s.area);const st=curPlan.stops;
+  ra.href='https://www.google.com/maps/dir/?api=1&origin='+q(st[0])+'&destination='+q(st[st.length-1])+(st.length>2?'&waypoints='+st.slice(1,-1).map(q).join('%7C'):'')+'&travelmode=driving';}
+ const sel=$('#plan-select');const plans=savedPlans();
+ sel.innerHTML='<option value="">الخطة الأساسية: خط سير عصر الجمعة</option>'+plans.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ $('#route-list').innerHTML=curPlan.stops.length?curPlan.stops.map((s,i)=>{
+  const hall=items.find(x=>x.name===s.name);
+  const map=s.map||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.area));
+  return `<div class="stop rv in" id="stop-${i}"><div class="num">${arNum(i+1)}</div><div>
+  <h3>${esc(s.name)}</h3><span class="meta">📍 ${esc(s.area)} · <span class="phone-num">${esc(s.phone)}</span></span>
+  <span class="pr">💰 ${esc(s.price)}</span><p class="note">${esc(s.note)}</p>
+  <div class="basics">${hall?`
+   <div><b>السعر وما يشمله:</b> ${esc(hall.price||s.price)}</div>
+   ${hall.cap?`<div><b>السعة والأقسام:</b> ${esc(hall.cap)}</div>`:''}
+   ${hall.good?`<div><b>ما فيها:</b> ${esc(hall.good)}</div>`:''}
+   ${hall.warn?`<div><b>الإشكال:</b> ${esc(hall.warn.replace(/^⚠️\s*/,''))}</div>`:''}
+   ${hall.details?`<div><b>اسأل في الزيارة:</b> ${esc(hall.details)}</div>`:''}`:`<div>${esc(s.note)}</div>`}
+  </div>
+  <div class="acts"><button class="ract" data-toggle="${i}">الأساسيات قبل الدخول ▾</button></div>
+  <div class="acts"><a class="ract" href="tel:${s.phone}">📞 اتصال</a>
+  <a class="ract" href="${map}" target="_blank" rel="noopener">📍 الموقع</a>
+  ${hall?`<button class="ract" data-open="${hall.id}">فتح القاعة</button>`:''}</div>
+  <div class="mini"><button data-move="${i},-1">⬆️ أعلى</button><button data-move="${i},1">⬇️ أسفل</button><button data-del="${i}">✕ حذف المحطة</button></div>
+  </div></div>`}).join(''):'<div class="empty">لا محطات في هذه الخطة، أعد الخطة الأساسية.</div>';
+}
+$('#route-list').addEventListener('click',e=>{
+ const m=e.target.closest('[data-move]'),d=e.target.closest('[data-del]');
+ if(m){const [i,dir]=m.dataset.move.split(',').map(Number),j=i+dir;
+  if(j<0||j>=curPlan.stops.length)return;
+  [curPlan.stops[i],curPlan.stops[j]]=[curPlan.stops[j],curPlan.stops[i]];renderPlan()}
+ if(d){curPlan.stops.splice(+d.dataset.del,1);renderPlan()}
+});
+$('#plan-reset').onclick=()=>{curPlan=JSON.parse(JSON.stringify(BASE_PLAN));renderPlan()};
+$('#plan-save').onclick=()=>{const n=$('#plan-newname').value.trim();if(!n){alert('اكتب اسم الخطة أولًا');return}
+ const plans=savedPlans();plans.push({name:n,stops:curPlan.stops});
+ localStorage.setItem('halls-plans',JSON.stringify(plans));curPlan.name=n;$('#plan-newname').value='';renderPlan();alert('حفظت الخطة: '+n)};
+$('#plan-select').onchange=e=>{const v=e.target.value;
+ curPlan=v===''?JSON.parse(JSON.stringify(BASE_PLAN)):JSON.parse(JSON.stringify(savedPlans()[+v]));renderPlan()};
+renderPlan();
+
+let curStop=0;
+function markStop(i){curStop=Math.max(0,Math.min(i,curPlan.stops.length-1));
+ $$('#route-list .stop').forEach((el,j)=>el.classList.toggle('hl',j===curStop));
+ const bar=$('#route-bar'),note=$('#route-prog-note');
+ if(bar)bar.style.width=((curStop+1)/Math.max(curPlan.stops.length,1)*100)+'%';
+ if(note)note.textContent='أنت في المحطة '+arNum(curStop+1)+' من '+arNum(curPlan.stops.length)+(curPlan.stops[curStop]?': '+curPlan.stops[curStop].name:'');
+ const el=document.getElementById('stop-'+curStop);
+ if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+$('#route-next').onclick=()=>markStop(curStop+1);
+$('#route-list').addEventListener('click',e=>{const tg=e.target.closest('[data-toggle]');
+ if(tg){const el=document.getElementById('stop-'+tg.dataset.toggle);el.classList.toggle('open');
+  tg.textContent=el.classList.contains('open')?'طي الأساسيات ▴':'الأساسيات قبل الدخول ▾';markStop(+tg.dataset.toggle)}});
+
 const CMP=[
  ['السعر','٧٥٠٠ ريال شاملة الخدمات','٤٠٠٠ ريال للمكان فقط، بلا خدمات'],
  ['الكلفة دون عشاء','٧٥٠٠، وربما حلا إضافي بسيط','نحو ٨٢٠٠ تقديرًا بعد خدمات من عندنا'],
@@ -898,7 +1004,7 @@ function route(){
    if(sub==='gallery')openGallery(id);return}
  closeHall();
  if(h==='shortlist/cmp'){go('shortlist',false);document.body.classList.add('cmp-only');scrollTo({top:0,behavior:'instant'});return}
- go(NAV.some(n=>n[0]===h)||['excluded','questions','log'].includes(h)?h:'home',false);
+ go(NAV.some(n=>n[0]===h)||['excluded','questions','log','route'].includes(h)?h:'home',false);
 }
 addEventListener('popstate',route);
 let taps=0,tapTimer=null,pin='';
