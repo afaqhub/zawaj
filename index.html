@@ -645,13 +645,13 @@ const photoWord=n=>n===1?'صورة واحدة':arNum(n)+' صور';
 function district(area){return area.split('،')[0].trim()}
 const items=[];
 DATA.halls.forEach((h,i)=>{
- const st=h.sec==='top'?'top':(h.badge.includes('مشروط')?'cond':'call');
+ const st=h.sec==='top'?'top':'call';
  items.push({id:'h'+i,rank:i,name:h.name,area:h.area,dist:district(h.area),status:st,visited:h.sec==='top',
   badge:h.sec==='top'?'مرشحة قريبة · زرناها':h.badge,price:h.price,cap:h.cap,good:h.good,warn:h.warn,
   phone:h.phone,map:h.map,details:h.details,photos:h.photos||[]});
 });
-DATA.backup.forEach((r,i)=>items.push({id:'b'+i,rank:100+i,name:r[0],area:r[1]+'، الدمام',dist:r[1],status:'backup',visited:false,
- badge:'احتياطية',price:'السعر يحتاج تأكيدًا',cap:'',good:'',warn:r[3],phone:/^\d+$/.test(r[2])?r[2]:'',phoneNote:/^\d+$/.test(r[2])?'':r[2],
+DATA.backup.forEach((r,i)=>items.push({id:'b'+i,rank:100+i,name:r[0],area:r[1]+'، الدمام',dist:r[1],status:'low',visited:false,
+ badge:'غير مفضلة',price:'السعر يحتاج تأكيدًا',cap:'',good:'',warn:r[3],phone:/^\d+$/.test(r[2])?r[2]:'',phoneNote:/^\d+$/.test(r[2])?'':r[2],
  map:r[0]+' '+r[1]+' الدمام',details:'احتياطية: لا نبدأ بها، وتبقى إن لم يثبت ما قبلها.',photos:[]}));
 const vBadge={'أغادير للمناسبات':'مقبولة · تصميم قديم','قاعة الطيف':'اضطرار فقط','قاعة عبدالله التجارية':'غير مفضلة','قاعة الكادي':'غير مناسبة'};
 const vScore={'أغادير للمناسبات':'٦٫٥','قاعة الطيف':'٦'};
@@ -743,7 +743,7 @@ const CMP=[
 $('#cmp').innerHTML=`<div class="heads"><div class="a"><img src="${tops[0].photos[0].src}" alt=""><span>قاعة الفخامة</span></div><div class="b"><img src="${tops[1].photos[0].src}" alt=""><span>منتجع الخزامى</span></div><div class="vs">وجهًا<br>لوجه</div></div>`+
  CMP.map(([l,a,b],i)=>`<div class="crit rv ${i<2?'big':''}" style="--d:${i*50}ms"><div class="lab">${l}</div><div class="vals"><div>${a}</div><div>${b}</div></div></div>`).join('');
 $('#jump-cmp').onclick=()=>$('#cmp-sec').scrollIntoView({behavior:'smooth'});
-const STATUS_F=[['all','الكل'],['top','مرشحة'],['call','للاتصال'],['cond','مشروطة'],['backup','احتياطية'],['visited','زرناها'],['excluded','مستبعدة']];
+const STATUS_F=[['all','الكل'],['top','المرشحة'],['call','للاتصال · لم نتصل عليها'],['visit','للزيارة'],['visited','زرناها'],['low','غير مفضلة'],['excluded','المستبعدة']];
 const areaGroup=h=>h.dist.includes('الفرسان')?'الفرسان':h.dist.includes('العروبة')?'العروبة':'أحياء أخرى';
 items.forEach(h=>h.group=areaGroup(h));
 const AREAS=['الكل','الفرسان','العروبة','أحياء أخرى'];
