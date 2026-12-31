@@ -433,6 +433,7 @@ radial-gradient(circle 1.8px at 80% 80%,var(--gold) 98%,transparent)}
  .more-stats{max-width:820px}
 }
 .note,.dsec p,.feat p{white-space:pre-line}
+.rowacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ract{display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:15px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -754,12 +755,12 @@ function chips(el,opts,cur,fn){el.innerHTML=opts.map(([v,t])=>`<button class="ch
 function rowHTML(h,i){
  const thumb=h.photos.length?`<img class="thumb" src="${h.photos[0].src}" alt="${esc(h.name)}" loading="lazy">`
   :`<span class="tile"><span class="init">${esc(h.name.replace(/^(قاعة|منتجع|استراحة|شاليه)\s+/,'')[0]||'ق')}</span><svg width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 40V20a20 20 0 0 1 40 0v20"/></svg></span>`;
- const note=h.good||h.warn||'';
+ const note=(h.warn||h.good||'').replace(/^⚠️\s*/,'').split('\n')[0].slice(0,90);const stTxt={top:'مرشحة',call:'لم نتصل عليها',visit:'للزيارة',visited:'زرناها',low:'غير مفضلة',excluded:'مستبعدة'}[h.status]||h.badge;
  return `<button class="row rv" style="--d:${Math.min(i,8)*55}ms" data-open="${h.id}">${thumb}
- <span><h3>${esc(h.name)} <span class="badge ${h.status==='excluded'?'coral':h.status==='top'?'gold':''}">${esc(h.badge)}</span></h3>
+ <span><h3>${esc(h.name)} <span class="badge ${h.status==='excluded'?'coral':h.status==='top'?'gold':''}">${stTxt}</span></h3>
  <span class="meta">${ic('pin',15)} ${esc(h.area)}${h.phone?' · <span class="phone-num">'+esc(h.phone)+'</span>':''}</span>
- ${note?`<span class="note">${esc(note)}</span>`:''}
- ${h.price&&h.status!=='excluded'?`<span class="pr">${esc(h.price)}</span>`:''}</span></button>`;
+ ${note?`<span class="note">⚠️ ${esc(note)}</span>`:''}
+ ${h.price?`<span class="pr">💰 ${esc(h.price)}</span>`:''}<span class="rowacts">${h.phone?`<a class="ract" href="tel:${h.phone}" onclick="event.stopPropagation()">📞 اتصال</a>`:''}<a class="ract" href="${mapUrl(h)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 الموقع</a>${h.photos.length?`<span class="ract" data-gallery="${h.id}">🖼️ الصور (${arNum(h.photos.length)})</span>`:''}</span></span></button>`;
 }
 function renderHalls(){
  chips($('#chips-status'),STATUS_F,fStatus,v=>{fStatus=v;localStorage.setItem('halls-fs',v);renderHalls()});
