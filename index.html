@@ -119,8 +119,8 @@ html[data-theme="dark"] .btn.main{background:#2E5F52;color:#EFF7F2;border-color:
 @media(max-width:430px){.feat.offset{margin-inline-start:5%}.feat .ph img{height:262px}}
 .explore{margin-top:14px;border-top:1px solid var(--line)}
 .explore button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:17px 2px;color:var(--ink)}
-.explore .no{font-family:Alexandria;font-weight:800;font-size:19px;color:var(--aqua)}
-html[data-theme="dark"] .explore .no{color:#5E8A7A}
+.explore .no{font-family:Alexandria;font-weight:800;font-size:19px;color:var(--coral-ink);opacity:.75}
+html[data-theme="dark"] .explore .no{color:#E39A7D}
 .explore b{font-family:Alexandria;font-size:19px;display:block}
 .explore span{color:var(--muted);font-size:15px;display:block;line-height:1.55}
 .explore .arr{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--sea)}
@@ -136,18 +136,18 @@ footer{text-align:center;color:var(--faint);font-size:14.5px;margin-top:36px}
 .phead h2{font-size:30px;font-weight:800}
 .phead .secnote{max-width:34em}
 .maplines{position:absolute;inset-inline-start:-30px;bottom:-46px;width:280px;opacity:.5;pointer-events:none}
-.searchbox{margin-top:20px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:4px 16px;box-shadow:var(--shadow-s)}
+.searchbox{margin-top:16px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:4px 16px;box-shadow:var(--shadow-s)}
 .searchbox svg{color:var(--faint);flex:none}
 .searchbox input{flex:1;border:0;background:none;color:var(--ink);font-family:inherit;font-size:17px;padding:12px 0;outline:none;min-width:0}
-.sortrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sortrow{display:flex;align-items:center;gap:10px;margin-top:10px}
 .sortrow label{font-size:15px;color:var(--muted);font-weight:600;flex:none}
-.sortrow select{flex:1;font-family:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px}
-.flabel{font-size:14.5px;font-weight:700;color:var(--faint);margin:18px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:9px 16px;font-size:15.5px;font-weight:600;min-height:44px}
+.sortrow select{flex:1;font-family:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px}
+.flabel{font-size:14px;font-weight:700;color:var(--faint);margin:13px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:7px 13px;font-size:15px;font-weight:600;min-height:42px}
 .chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
 html[data-theme="dark"] .chip.on{background:#2E5F52;border-color:#2E5F52}
-.count-note{color:var(--faint);font-size:15px;margin-top:16px}
+.count-note{color:var(--faint);font-size:15px;margin-top:13px}
 .rows{margin-top:8px}
 .row{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;background:none;border-top:0;border-inline:0;width:100%;text-align:start;color:var(--ink)}
 .row .thumb{width:86px;height:86px;border-radius:20px;object-fit:cover;box-shadow:var(--shadow-s)}
@@ -315,7 +315,7 @@ radial-gradient(circle 1.8px at 84% 26%,var(--gold) 98%,transparent),
 radial-gradient(circle 1.8px at 26% 84%,var(--gold) 98%,transparent),
 radial-gradient(circle 1.8px at 80% 80%,var(--gold) 98%,transparent)}
 @media(max-width:560px){.quick{flex-wrap:wrap;row-gap:14px}.quick>div{flex:1 1 40%;padding:2px 14px}.quick>div:nth-child(3){border-inline-start:0;padding-inline-start:2px}}
-@media(min-width:900px){.hero{border-radius:34px;margin-top:22px}.phead{border-radius:30px;margin-top:22px}.dhero img,.dhero .shade,.dnoimg{border-radius:30px}.feat .ph img{height:340px}}
+@media(min-width:900px){#bottomnav .in{max-width:620px}.hero{border-radius:34px;margin-top:22px}.phead{border-radius:30px;margin-top:22px}.dhero img,.dhero .shade,.dnoimg{border-radius:30px}.feat .ph img{height:340px}}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 .rv{opacity:1}
@@ -634,9 +634,12 @@ const CMP=[
 $('#cmp').innerHTML=`<div class="heads"><div class="a">قاعة الفخامة</div><div class="b">منتجع الخزامى</div></div>`+
  CMP.map(([l,a,b],i)=>`<div class="crit rv" style="--d:${i*50}ms"><div class="lab">${l}</div><div class="vals"><div>${a}</div><div>${b}</div></div></div>`).join('');
 $('#jump-cmp').onclick=()=>$('#cmp-sec').scrollIntoView({behavior:'smooth'});
-const STATUS_F=[['all','الكل'],['top','مرشحة'],['call','تستحق الاتصال'],['cond','مشروطة بالاتصال'],['backup','احتياطية'],['visited','زرناها'],['excluded','مستبعدة']];
-const AREAS=['الكل',...new Set(items.map(x=>x.dist))];
+const STATUS_F=[['all','الكل'],['top','مرشحة'],['call','للاتصال'],['cond','مشروطة'],['backup','احتياطية'],['visited','زرناها'],['excluded','مستبعدة']];
+const areaGroup=h=>h.dist.includes('الفرسان')?'الفرسان':h.dist.includes('العروبة')?'العروبة':'أحياء أخرى';
+items.forEach(h=>h.group=areaGroup(h));
+const AREAS=['الكل','الفرسان','العروبة','أحياء أخرى'];
 let fStatus=localStorage.getItem('halls-fs')||'all', fArea=localStorage.getItem('halls-fa')||'الكل';
+if(!AREAS.includes(fArea))fArea='الكل';
 function chips(el,opts,cur,fn){el.innerHTML=opts.map(([v,t])=>`<button class="chip ${v===cur?'on':''}" data-v="${esc(v)}">${esc(t)}</button>`).join('');
  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>fn(c.dataset.v))}
 function rowHTML(h,i){
@@ -654,9 +657,9 @@ function renderHalls(){
  chips($('#chips-area'),AREAS.map(a=>[a,a]),fArea,v=>{fArea=v;localStorage.setItem('halls-fa',v);renderHalls()});
  const q=$('#dirsearch').value.trim(), sort=$('#dirsort').value;
  let list=items.filter(h=>(fStatus==='all'||h.status===fStatus||(fStatus==='visited'&&h.visited))
-   &&(fArea==='الكل'||h.dist===fArea)&&(!q||h.name.includes(q)||h.area.includes(q)));
+   &&(fArea==='الكل'||h.group===fArea)&&(!q||h.name.includes(q)||h.area.includes(q)||h.group.includes(q)));
  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
- else if(sort==='area')list.sort((a,b)=>a.dist.localeCompare(b.dist,'ar')||a.rank-b.rank);
+ else if(sort==='area')list.sort((a,b)=>AREAS.indexOf(a.group)-AREAS.indexOf(b.group)||a.dist.localeCompare(b.dist,'ar')||a.rank-b.rank);
  else list.sort((a,b)=>a.rank-b.rank);
  $('#halls-count').textContent=list.length?`يظهر الآن ${arNum(list.length)} من ${arNum(items.length)}`:'';
  $('#halls-list').innerHTML=list.length?list.map(rowHTML).join('')
@@ -668,7 +671,7 @@ $('#dirsort').addEventListener('change',renderHalls);
 renderHalls();
 $('#visited-feat').innerHTML=`<div class="vfeat">${tops.map(h=>`
  <div class="cell rv" data-open="${h.id}" role="button"><img src="${h.photos[0].src}" alt="${esc(h.name)}">
- <div class="shade"><b>${esc(h.name)}</b><span>مرشحة قريبة · ${esc(h.price)}</span></div></div>`).join('')}</div>`;
+ <div class="shade"><b>${esc(h.name)}</b><span>مرشحة قريبة · ${esc(h.price.split(' ')[0])} ريال</span></div></div>`).join('')}</div>`;
 $('#visited-list').innerHTML=items.filter(x=>x.status==='visited').map((h,i)=>`
  <button class="vrow rv" style="--d:${i*60}ms" data-open="${h.id}">
  <span><h3>${esc(h.name)}</h3><span class="meta">${esc(h.area)} · <span class="badge ${h.badge.includes('غير')?'coral':'gold'}">${esc(h.badge)}</span></span>
