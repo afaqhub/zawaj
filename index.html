@@ -787,7 +787,7 @@ function savedPlans(){try{return JSON.parse(localStorage.getItem('halls-plans')|
 function renderPlan(){
  $('#plan-name').textContent=curPlan.name;
  const ra=$('#route-all'); if(ra&&curPlan.stops.length){const q=s=>encodeURIComponent(s.name+' '+s.area);const st=curPlan.stops;
-  ra.href='https://www.google.com/maps/dir/?api=1&origin='+q(st[0])+'&destination='+q(st[st.length-1])+(st.length>2?'&waypoints='+st.slice(1,-1).map(q).join('%7C'):'')+'&travelmode=driving';}
+  ra.href='https://www.google.com/maps/dir/?api=1&destination='+q(st[st.length-1])+'&waypoints='+st.slice(0,-1).map(q).join('%7C')+'&travelmode=driving&dir_action=navigate';}
  const sel=$('#plan-select');const plans=savedPlans();
  sel.innerHTML='<option value="">الخطة الأساسية: خط سير عصر الجمعة</option>'+plans.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
  $('#route-list').innerHTML=curPlan.stops.length?curPlan.stops.map((s,i)=>{
